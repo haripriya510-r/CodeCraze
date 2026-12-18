@@ -11,6 +11,7 @@ npm start
 ```
 
 Open [http://localhost:3000](http://localhost:3000) in your browser.
+open https://campusflow-9bta.onrender.com
 
 ## Demo Login Credentials
 
