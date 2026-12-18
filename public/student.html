@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Dashboard — CampusFlow</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <div class="brand">
+        <div class="brand-badge">CC</div>
+        <span class="brand-text">CampusFlow</span>
+      </div>
+      <nav class="nav-menu" aria-label="Student menu">
+        <button type="button" class="nav-item active" id="nav-classrooms" data-view="classrooms">Classrooms</button>
+        <button type="button" class="nav-item" id="nav-complaints" data-view="complaints">Raised Complaints</button>
+      </nav>
+    </div>
+
+    <div class="topbar-right">
+      <div class="profile-chip">
+        <img id="student-avatar" class="profile-avatar" src="" alt="Student Profile" />
+        <div class="profile-meta">
+          <span class="profile-name" id="student-name">Student</span>
+          <span class="profile-sub" id="student-reg">Register No</span>
+        </div>
+      </div>
+      <button type="button" id="logout-btn" class="btn btn-secondary btn-sm">Logout</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Student Notifications (e.g. Cancelled Approved Classes) -->
+    <div id="student-notifications-wrap" class="hidden" style="margin-bottom:1.1rem;">
+      <div id="student-notifications-list"></div>
+    </div>
+
+    <!-- CLASSROOMS VIEW (DEFAULT) -->
+    <section id="view-classrooms">
+      <!-- Search Bar -->
+      <div class="card search-panel">
+        <div class="section-title" style="margin-bottom:0.25rem;">
+          <span>Find Classrooms &amp; Labs</span>
+          <span style="font-size:0.8rem;font-weight:500;color:var(--muted);">Filter by capacity &amp; facilities</span>
+        </div>
+        <div class="search-row">
+          <input id="search-query" class="input" type="text" placeholder="Search room number, complex (LHC/RLHC), or department..." />
+          <input id="search-capacity" class="input" type="number" min="1" placeholder="Min capacity (e.g. 50)" />
+          <div style="display:flex;gap:0.5rem;">
+            <button type="button" id="search-btn" class="btn btn-primary">Search</button>
+            <button type="button" id="search-reset-btn" class="btn btn-secondary">Reset</button>
+          </div>
+        </div>
+        <div class="facility-chips">
+          <span style="font-size:0.82rem;font-weight:600;color:var(--muted);">Facilities:</span>
+          <label class="chip-toggle" id="chip-smartboard">
+            <input type="checkbox" id="filter-smartboard" /> Smart Board
+          </label>
+          <label class="chip-toggle" id="chip-whiteboard">
+            <input type="checkbox" id="filter-whiteboard" /> Whiteboard
+          </label>
+          <label class="chip-toggle" id="chip-projector">
+            <input type="checkbox" id="filter-projector" /> Projector
+          </label>
+        </div>
+      </div>
+
+      <!-- Search Results Panel (shown when filters/search active) -->
+      <div id="search-results-card" class="card hidden" style="margin-bottom:1.25rem;">
+        <div class="section-title">
+          <span id="search-results-title">Search Results</span>
+          <button type="button" id="close-search-btn" class="btn btn-secondary btn-sm">Clear Search</button>
+        </div>
+        <div id="search-results-grid" class="floors-grid" style="margin-bottom:0;"></div>
+      </div>
+
+      <!-- Three Options: LHC, RLHC, Department -->
+      <div class="complex-tabs">
+        <button type="button" class="complex-card active" id="opt-lhc" data-complex="LHC">
+          <span class="complex-card-title">LHC</span>
+          <span class="complex-card-sub">Lecture Hall Complex &middot; 4 Floors</span>
+        </button>
+
+        <button type="button" class="complex-card" id="opt-rlhc" data-complex="RLHC">
+          <span class="complex-card-title">RLHC</span>
+          <span class="complex-card-sub">Rajam Lecture Hall Complex &middot; 4 Floors</span>
+        </button>
+
+        <div class="dept-dropdown-wrap">
+          <button type="button" class="complex-card" id="opt-department" style="width:100%;">
+            <span class="complex-card-title" id="dept-card-title">Department &#9662;</span>
+            <span class="complex-card-sub" id="dept-card-sub">Select department (2nd &amp; 3rd Floor Labs)</span>
+          </button>
+          <div id="dept-dropdown" class="dept-dropdown-menu" role="listbox" aria-label="Departments">
+            <!-- Populated by JS with IT, CT, ECE, PT, RPT, E&I, AERO, AUTO -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Availability Bar + View Floor Wise Button -->
+      <div class="availability-bar">
+        <div>
+          <div style="font-size:0.82rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:0.04em;" id="active-complex-label">
+            Lecture Hall Complex (LHC)
+          </div>
+          <div class="avail-stat">
+            <span class="avail-number" id="avail-ratio">0 / 0</span>
+            <span class="avail-label">Available rooms / Total rooms</span>
+          </div>
+        </div>
+
+        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:1rem;">
+          <div class="legend">
+            <span class="legend-item"><span class="dot dot-free"></span> Free</span>
+            <span class="legend-item"><span class="dot dot-occupied"></span> Occupied</span>
+            <span class="legend-item"><span class="dot dot-maintenance"></span> Under Maintenance</span>
+          </div>
+          <button type="button" id="view-floor-wise-btn" class="btn btn-primary">
+            View Floor Wise
+          </button>
+        </div>
+      </div>
+
+      <!-- Floor Wise Cards -->
+      <div id="floor-wise-hint" class="card" style="text-align:center;color:var(--muted);margin-bottom:1.25rem;">
+        Tap <strong>View Floor Wise</strong> above to inspect all 4 floors: Ground (<strong>001–007</strong>), First (<strong>101–107</strong>), Second (<strong>201–207</strong>), and Third (<strong>301–307</strong>).
+      </div>
+      <div id="floors-container" class="floors-grid hidden"></div>
+
+      <!-- Student's Classroom Requests & Approved Bookings (with Raise an Issue) -->
+      <div class="card">
+        <div class="section-title">
+          <span>My Classroom Requests &amp; Bookings</span>
+          <span style="font-size:0.8rem;font-weight:500;color:var(--muted);">Raise an issue once a request is Approved</span>
+        </div>
+        <div id="student-requests-list"></div>
+      </div>
+    </section>
+
+    <!-- RAISED COMPLAINTS VIEW -->
+    <section id="view-complaints" class="hidden">
+      <div class="card">
+        <div class="section-title">
+          <span>My Raised Complaints</span>
+          <button type="button" id="refresh-complaints-btn" class="btn btn-secondary btn-sm">Refresh</button>
+        </div>
+        <div id="student-complaints-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+  <script src="/student.js"></script>
+</body>
+</html>

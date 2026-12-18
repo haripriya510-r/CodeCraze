@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Staff Dashboard — CampusFlow</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <div class="brand">
+        <div class="brand-badge" style="background:linear-gradient(135deg,#059669,#0d9488);">ST</div>
+        <span class="brand-text">CampusFlow Staff</span>
+      </div>
+      <nav class="nav-menu" aria-label="Staff menu">
+        <button type="button" class="nav-item active" data-tab="requests">Classroom Requests</button>
+        <button type="button" class="nav-item" data-tab="tasks">Maintenance Tasks</button>
+      </nav>
+    </div>
+
+    <div class="topbar-right">
+      <div class="profile-chip">
+        <img id="staff-avatar" class="profile-avatar" src="" alt="Staff Profile" />
+        <div class="profile-meta">
+          <span class="profile-name" id="staff-name">Staff</span>
+          <span class="profile-sub" id="staff-id">ID</span>
+        </div>
+      </div>
+      <button type="button" id="logout-btn" class="btn btn-secondary btn-sm">Logout</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">Pending Requests Naming Me</div>
+        <div class="kpi-value" id="kpi-pending-req">0</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Total Requests Naming Me</div>
+        <div class="kpi-value" id="kpi-total-req">0</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Assigned Maintenance Tasks</div>
+        <div class="kpi-value" id="kpi-total-tasks">0</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Open Maintenance Tasks</div>
+        <div class="kpi-value" id="kpi-open-tasks">0</div>
+      </div>
+    </div>
+
+    <section id="tab-requests" class="card">
+      <div class="section-title">
+        <span>Classroom Requests Naming You</span>
+        <button type="button" id="refresh-req-btn" class="btn btn-secondary btn-sm">Refresh</button>
+      </div>
+      <div id="staff-requests-list"></div>
+    </section>
+
+    <section id="tab-tasks" class="card hidden">
+      <div class="section-title">
+        <span>Assigned Maintenance Tasks</span>
+        <button type="button" id="refresh-tasks-btn" class="btn btn-secondary btn-sm">Refresh</button>
+      </div>
+      <div id="staff-tasks-list"></div>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+  <script src="/staff.js"></script>
+</body>
+</html>

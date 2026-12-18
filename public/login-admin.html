@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Login — Integrated Campus System</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <main class="auth-page">
+    <div class="auth-card">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem;">
+        <a href="/" style="font-size:0.85rem;color:var(--muted);font-weight:600;">&larr; All Portals</a>
+        <span class="badge badge-pending">Admin Login</span>
+      </div>
+      <h1 style="margin:0 0 0.25rem 0;font-size:1.45rem;">Administrator Portal</h1>
+      <p style="margin:0 0 1.25rem 0;color:var(--muted);font-size:0.9rem;">
+        Sign in with your Admin ID and Password to oversee campus classrooms, bookings, and issues.
+      </p>
+
+      <div id="login-error" class="alert-banner hidden" style="background:var(--red-soft);border-color:#fca5a5;border-left-color:var(--red);color:var(--red-text);font-size:0.88rem;"></div>
+
+      <form id="login-form">
+        <div class="form-group">
+          <label class="form-label" for="identifier">Admin ID</label>
+          <input id="identifier" class="input" type="text" placeholder="e.g. ADM001" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="password">Password</label>
+          <div class="password-field">
+            <input id="password" class="input" type="password" placeholder="Enter password" required />
+            <button type="button" id="toggle-password" class="password-toggle" aria-label="Show password"></button>
+          </div>
+        </div>
+        <button id="login-submit" class="btn btn-primary" type="submit" style="width:100%;margin-top:0.25rem;background:#0f172a;">
+          Sign In as Admin
+        </button>
+      </form>
+
+      <div class="demo-box">
+        <strong>Demo Admin Account</strong> (tap to autofill):<br />
+        <button type="button" class="demo-pill" data-id="ADM001" data-pw="admin123">ADM001 (Dr. Venkatesh Iyer)</button>
+      </div>
+
+      <div style="margin-top:1rem;text-align:center;font-size:0.85rem;color:var(--muted);">
+        Switch login: <a href="/login/student" style="color:var(--primary);font-weight:600;">Student</a> &middot; <a href="/login/staff" style="color:var(--primary);font-weight:600;">Staff</a>
+      </div>
+    </div>
+  </main>
+  <script src="/app.js"></script>
+  <script src="/login-common.js"></script>
+  <script>
+    initLoginForm({ role: 'admin', redirectTo: '/admin' });
+  </script>
+</body>
+</html>

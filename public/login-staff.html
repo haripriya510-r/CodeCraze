@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Staff Login — Integrated Campus System</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <main class="auth-page">
+    <div class="auth-card">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem;">
+        <a href="/" style="font-size:0.85rem;color:var(--muted);font-weight:600;">&larr; All Portals</a>
+        <span class="badge badge-approved">Staff Login</span>
+      </div>
+      <h1 style="margin:0 0 0.25rem 0;font-size:1.45rem;">Staff Portal</h1>
+      <p style="margin:0 0 1.25rem 0;color:var(--muted);font-size:0.9rem;">
+        Sign in with your Staff ID and Password to review classroom requests and maintenance tasks.
+      </p>
+
+      <div id="login-error" class="alert-banner hidden" style="background:var(--red-soft);border-color:#fca5a5;border-left-color:var(--red);color:var(--red-text);font-size:0.88rem;"></div>
+
+      <form id="login-form">
+        <div class="form-group">
+          <label class="form-label" for="identifier">Staff ID</label>
+          <input id="identifier" class="input" type="text" placeholder="e.g. STF101" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="password">Password</label>
+          <div class="password-field">
+            <input id="password" class="input" type="password" placeholder="Enter password" required />
+            <button type="button" id="toggle-password" class="password-toggle" aria-label="Show password"></button>
+          </div>
+        </div>
+        <button id="login-submit" class="btn btn-success" type="submit" style="width:100%;margin-top:0.25rem;">
+          Sign In as Staff
+        </button>
+      </form>
+
+      <div class="demo-box">
+        <strong>Demo Staff Accounts</strong> (tap to autofill):<br />
+        <button type="button" class="demo-pill" data-id="STF101" data-pw="staff123">STF101 (Dr. Priya Nair - Faculty)</button>
+        <button type="button" class="demo-pill" data-id="STF102" data-pw="staff123">STF102 (Prof. Rajesh - Faculty)</button>
+        <button type="button" class="demo-pill" data-id="STF104" data-pw="staff123">STF104 (Mr. Suresh - Maintenance)</button>
+      </div>
+
+      <div style="margin-top:1rem;text-align:center;font-size:0.85rem;color:var(--muted);">
+        Switch login: <a href="/login/student" style="color:var(--primary);font-weight:600;">Student</a> &middot; <a href="/login/admin" style="color:var(--primary);font-weight:600;">Admin</a>
+      </div>
+    </div>
+  </main>
+  <script src="/app.js"></script>
+  <script src="/login-common.js"></script>
+  <script>
+    initLoginForm({ role: 'staff', redirectTo: '/staff' });
+  </script>
+</body>
+</html>

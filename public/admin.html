@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard — CampusFlow</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <div class="brand">
+        <div class="brand-badge" style="background:linear-gradient(135deg,#0f172a,#334155);">AD</div>
+        <span class="brand-text">CampusFlow Admin</span>
+      </div>
+      <nav class="nav-menu" aria-label="Admin menu">
+        <button type="button" class="nav-item active" data-tab="requests">Classroom Requests</button>
+        <button type="button" class="nav-item" data-tab="issues">Maintenance Issues</button>
+        <button type="button" class="nav-item" data-tab="rooms">Manage Classrooms</button>
+        <button type="button" class="nav-item" data-tab="users">Manage Users</button>
+      </nav>
+    </div>
+
+    <div class="topbar-right">
+      <div class="profile-chip">
+        <img id="admin-avatar" class="profile-avatar" src="" alt="Admin Profile" />
+        <div class="profile-meta">
+          <span class="profile-name" id="admin-name">Admin</span>
+          <span class="profile-sub" id="admin-id">ID</span>
+        </div>
+      </div>
+      <button type="button" id="logout-btn" class="btn btn-secondary btn-sm">Logout</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Summary Cards -->
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">Total Rooms</div>
+        <div class="kpi-value" id="kpi-total-rooms">0</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Available Rooms</div>
+        <div class="kpi-value" id="kpi-avail-rooms" style="color:var(--green);">0</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Pending Requests</div>
+        <div class="kpi-value" id="kpi-pending-requests" style="color:var(--primary);">0</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Open Issues</div>
+        <div class="kpi-value" id="kpi-open-issues" style="color:var(--yellow);">0</div>
+      </div>
+    </div>
+
+    <!-- High-Priority Maintenance Conflict Alerts -->
+    <div id="admin-notifications-wrap" class="hidden" style="margin-bottom:1.25rem;">
+      <div class="section-title" style="margin-bottom:0.5rem;">
+        <span>Urgent Booking Alerts (High-Priority Maintenance)</span>
+      </div>
+      <div id="admin-notifications-list"></div>
+    </div>
+
+    <!-- TAB 1: CLASSROOM REQUESTS -->
+    <section id="tab-requests" class="card">
+      <div class="section-title">
+        <span>All Classroom Requests</span>
+        <button type="button" id="refresh-all-btn" class="btn btn-secondary btn-sm">Refresh</button>
+      </div>
+      <div id="admin-requests-list"></div>
+    </section>
+
+    <!-- TAB 2: MAINTENANCE ISSUES -->
+    <section id="tab-issues" class="card hidden">
+      <div class="section-title">
+        <span>All Maintenance Issues</span>
+      </div>
+      <div id="admin-issues-list"></div>
+    </section>
+
+    <!-- TAB 3: MANAGE CLASSROOMS -->
+    <section id="tab-rooms" class="card hidden">
+      <div class="section-title">
+        <span>Manage Classrooms &amp; Labs</span>
+        <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+          <input id="admin-room-search" class="input" type="text" placeholder="Filter rooms..." style="width:210px;padding:0.42rem 0.7rem;" />
+          <button type="button" id="add-room-btn" class="btn btn-primary btn-sm">+ Add Classroom</button>
+        </div>
+      </div>
+      <div id="admin-rooms-list"></div>
+    </section>
+
+    <!-- TAB 4: MANAGE USERS -->
+    <section id="tab-users" class="card hidden">
+      <div class="section-title">
+        <span>Manage Users (Students &amp; Staff)</span>
+        <div style="display:flex;gap:0.5rem;flex-wrap:wrap;align-items:center;">
+          <select id="admin-user-role-filter" class="select" style="width:140px;padding:0.42rem 0.7rem;">
+            <option value="">All Roles</option>
+            <option value="student">Students</option>
+            <option value="staff">Staff</option>
+            <option value="admin">Admins</option>
+          </select>
+          <input id="admin-user-search" class="input" type="text" placeholder="Search name, ID, dept..." style="width:200px;padding:0.42rem 0.7rem;" />
+          <button type="button" id="add-student-btn" class="btn btn-primary btn-sm">+ Add Student</button>
+          <button type="button" id="add-staff-btn" class="btn btn-success btn-sm">+ Add Staff</button>
+        </div>
+      </div>
+      <div id="admin-users-list"></div>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+  <script src="/admin.js"></script>
+</body>
+</html>
