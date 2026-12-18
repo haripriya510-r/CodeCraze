@@ -10,8 +10,9 @@ npm install
 npm start
 ```
 
-Open [http://localhost:3000](http://localhost:3000) in your browser.
-open https://campusflow-9bta.onrender.com
+Open [http://localhost:3000](http://localhost:3000).
+
+open https://campusflow-9bta.onrender.com in your  browser.
 
 ## Demo Login Credentials
 
