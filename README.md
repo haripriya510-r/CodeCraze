@@ -1,6 +1,6 @@
 # Integrated Campus Classroom & Maintenance Management System
 
-A mobile-friendly web application built with **Node.js**, **Express**, **SQLite (`node:sqlite`)**, **Multer**, and vanilla **HTML/CSS/JavaScript** for managing campus classrooms, lab bookings, and maintenance workflows across **Student**, **Staff**, and **Admin** roles.
+A web application built with **Node.js**, **Express**, **SQLite (`node:sqlite`)**, **Multer**, and vanilla **HTML/CSS/JavaScript** for managing campus classrooms, lab bookings, and maintenance workflows across **Student**, **Staff**, and **Admin** roles.
 
 ## Getting Started
 
